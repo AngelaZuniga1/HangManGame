@@ -1,0 +1,22 @@
+# Windows metadata
+*Zone.Identifier
+
+# Maven
+target/
+*.jar
+*.war
+*.ear
+
+# IDE
+.vscode/
+.idea/
+*.iml
+.classpath
+.project
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane fx:id="root" focusTraversable="true" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="520.0" prefWidth="480.0" style="-fx-background-color: #ffffff;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.hangmangame.controller.HangmanController">
+   <children>
+      <VBox spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+         </padding>
+         <children>
+            <!-- Nombre del jugador + Nueva partida -->
+            <Label text="Nombre del jugador" />
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <TextField fx:id="txtNombre" prefHeight="34.0" HBox.hgrow="ALWAYS" />
+                  <Button fx:id="btnNuevaPartida" mnemonicParsing="false" prefHeight="34.0" text="Nueva partida" />
+               </children>
+            </HBox>
+
+            <!-- Panel de partida -->
+            <VBox alignment="TOP_CENTER" spacing="12.0" style="-fx-background-color: #f5f5f5; -fx-border-color: #cfcfcf;">
+               <padding>
+                  <Insets bottom="18.0" left="15.0" right="15.0" top="15.0" />
+               </padding>
+               <children>
+                  <Label style="-fx-text-fill: #777777;" text="Palabra secreta" />
+                  <!-- Las casillas (Labels) se generan desde el controlador -->
+                  <HBox fx:id="boxCasillas" alignment="CENTER" minHeight="40.0" spacing="6.0" />
+                  <Label fx:id="lblInstruccion" style="-fx-font-weight: bold;" text="Pulsa una letra en el teclado" />
+                  <Label fx:id="lblIntentos" style="-fx-text-fill: #777777;" text="Intentos restantes: 6 de 6" />
+                  <Label fx:id="lblMensaje" style="-fx-text-fill: #555555;" text=" " wrapText="true" />
+               </children>
+            </VBox>
+
+            <Separator />
+
+            <!-- Historial -->
+            <HBox>
+               <children>
+                  <Button fx:id="btnHistorial" mnemonicParsing="false" prefHeight="34.0" text="Ver historial" />
+               </children>
+            </HBox>
+            <TextArea fx:id="txtHistorial" editable="false" managed="false" prefRowCount="6" visible="false" VBox.vgrow="ALWAYS" />
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>
