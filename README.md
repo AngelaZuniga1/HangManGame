@@ -1,8 +1,8 @@
-# 21 Black Jack · Duelo contra el computador
+# Hangman Game · Juego del Ahorcado
 
-Mini proyecto 1 de **Fundamentos de Programación Orientada a Eventos (Grupo 01)**, Programa de Ingeniería de Sistemas, Universidad del Valle, sede Meléndez. Docente: Paola J. Rodriguez Carrillo. Octubre de 2026.
+Mini proyecto de **Fundamentos de Programación Orientada a Eventos (Grupo 01)**, Programa de Ingeniería de Sistemas, Universidad del Valle, sede Meléndez. Docente: Paola J. Rodriguez Carrillo. Noviembre de 2026.
 
-Aplicación de escritorio en **Java y JavaFX** en la que una persona juega 21 Black Jack contra el computador, apostando fichas ficticias, pidiendo cartas y plantándose.
+Aplicación de escritorio en **Java y JavaFX** que implementa el clásico juego del Ahorcado.
 
 ## Integrantes
 
@@ -36,11 +36,11 @@ Aplicación de escritorio en **Java y JavaFX** en la que una persona juega 21 Bl
 ## 3. Importar el proyecto en IntelliJ (desde la UI)
 
 1. En la pantalla de bienvenida, clic en **Get from VCS** (o `File → New → Project from Version Control...`).
-2. Pega la URL del repositorio: `https://github.com/AngelaZuniga1/21BlackJack-MiniProyecto1.git`
+2. Pega la URL del repositorio: `https://github.com/AngelaZuniga1/HangManGame.git`
 3. Elige una carpeta destino y clic en **Clone**.
 4. IntelliJ abre el proyecto como **Maven** automáticamente (espera a que importe las dependencias).
 
-> Alternativa (por consola o VS Code): `git clone https://github.com/AngelaZuniga1/21BlackJack-MiniProyecto1.git` o descargar el ZIP desde GitHub.
+> Alternativa (por consola o VS Code): `git clone https://github.com/AngelaZuniga1/HangManGame.git` o descargar el ZIP desde GitHub.
 
 ---
 
@@ -102,7 +102,7 @@ Debe mostrar `Java version: 17...`.
 
 ### IntelliJ IDEA (más rápido)
 
-1. Abre `src/main/java/co/edu/univalle/poe/mvc/Launcher.java`.
+1. Abre `src/main/java/com/example/hangmangame/Launcher.java`.
 2. Clic en el **▶️ verde** junto a `main` → **Run 'Launcher.main()'**.
 
 > Si aparece `JavaFX runtime components are missing`: abre el panel **Maven** (icono **M**) → **Plugins → javafx → `javafx:run`**.
@@ -134,12 +134,9 @@ Linux / macOS:
 
 ## 6. Ejecutar las pruebas
 
-Son **14 pruebas** con JUnit 5 (`CartaTest`, `MazoTest`, `ManoTest`, `PartidaTest`).
-
 ### IntelliJ IDEA (más rápido)
 
-- Abre `src/test/java/co/edu/univalle/poe/mvc/model/PartidaTest.java` → **▶️** junto a la clase → **Run 'PartidaTest'**.
-- O clic derecho en `src/test/java` → **Run 'All Tests'**.
+- Clic derecho en `src/test/java` → **Run 'All Tests'**.
 
 **Si no funciona con los botones ▶️:**
 1. Ve a la barra lateral **derecha** y haz clic en el icono **Maven** (una **M**).
@@ -169,36 +166,20 @@ Linux / macOS:
 ./mvnw test
 ```
 
-Resultado esperado:
-
-```
-Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
-BUILD SUCCESS
-```
-
-Para una sola clase:
-
-```powershell
-.\mvnw.cmd test -Dtest=PartidaTest
-```
-
 ---
-
-## Reglas implementadas
-
-- **Mazo:** 52 cartas sin comodines, mezclado al iniciar cada ronda; ninguna carta se reparte dos veces en la misma ronda.
-- **Valores:** del 2 al 10 su número; J, Q y K valen 10; el As vale 1 u 11, el que más convenga sin pasarse de 21.
-- **Apuestas:** saldo inicial de 1.000 fichas. La apuesta es un entero, múltiplo de 10, mínimo 10 y sin superar el saldo. Se descuenta al iniciar la ronda y no cambia durante ella.
-- **Ronda:** el jugador recibe dos cartas y puede pedir o plantarse. El computador no tiene cartas hasta que el jugador se planta. Con 21 el turno del jugador termina solo; si se pasa de 21 pierde de inmediato.
-- **Computador:** recibe dos cartas, pide mientras tenga menos de 17 y se planta con 17 o más (incluido un 17 con As como 11). Si se pasa de 21 pierde.
-- **Jugadas especiales:** Blackjack (As y carta de valor 10 en las dos primeras cartas), Veintiuno (21 sin ser Blackjack) y Veinte y medio (figura y 4 en las dos primeras cartas, solo se avisa).
-- **Pagos:** derrota, se pierde la apuesta; empate, se devuelve; victoria, apuesta más una igual (x2); victoria con Blackjack, apuesta más 1,5 veces su valor (x2,5). El pago se acredita una sola vez.
-- **Interfaz:** botones Iniciar ronda, Pedir carta, Plantarse, Ver reglas y Cerrar juego, habilitados según el estado de la partida. Ver reglas conserva la partida y cerrar (botón o X de la ventana) pide confirmación.
 
 ## Arquitectura (MVC)
 
-- **Modelo** (`co.edu.univalle.poe.mvc.model`): `Carta`, `Valor`, `Palo`, `Mazo` (arreglo de 52 posiciones), `Mano` (lista enlazada), `Partida` (saldo, apuestas, turnos y resultados), `EstadoRonda` y `ResultadoRonda`.
-- **Vista:** archivo FXML con la zona del jugador, la del computador, puntajes, saldo, apuesta vigente y mensajes.
-- **Controlador** (`co.edu.univalle.poe.mvc.controller`): `BlackjackController` atiende los eventos, llama al modelo y redibuja la vista.
+- **Modelo** (`com.example.hangmangame`): Lógica del juego del Ahorcado.
+- **Vista:** archivo FXML (`hangman-view.fxml`) con la interfaz de usuario.
+- **Controlador** (`com.example.hangmangame.controller`): `HangmanController` atiende los eventos y actualiza la vista.
 
-Las imágenes de las cartas están en `src/main/resources/co/edu/univalle/poe/mvc/images/cartas/` y se nombran `valor_palo.png` (por ejemplo `as_corazones.png`, `dos_picas.png`, `j_treboles.png`).
+---
+
+## Estado actual
+
+Proyecto base configurado y listo para desarrollar:
+- ✅ Maven + JavaFX 21.0.6 + JDK 17
+- ✅ Módulos JPMS configurados
+- ✅ Estructura MVC vacía (interfaz visible, lógica por implementar)
+- ✅ Compila y lanza (`mvn javafx:run`)
