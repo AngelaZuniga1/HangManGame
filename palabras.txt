@@ -1,0 +1,10 @@
+java
+jugador
+computador
+desarrollo
+teclado
+ventana
+archivo
+ahorcado
+software
+programacion
