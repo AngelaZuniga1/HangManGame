@@ -23,7 +23,7 @@
             <HBox alignment="CENTER_LEFT" spacing="10.0">
                <children>
                   <TextField fx:id="txtNombre" prefHeight="34.0" HBox.hgrow="ALWAYS" />
-                  <Button fx:id="btnNuevaPartida" mnemonicParsing="false" prefHeight="34.0" text="Nueva partida" />
+                  <Button fx:id="btnNuevaPartida" mnemonicParsing="false" onAction="#onNuevaPartida" prefHeight="34.0" text="Nueva partida" />
                </children>
             </HBox>
 
@@ -47,7 +47,7 @@
             <!-- Historial -->
             <HBox>
                <children>
-                  <Button fx:id="btnHistorial" mnemonicParsing="false" prefHeight="34.0" text="Ver historial" />
+                  <Button fx:id="btnHistorial" mnemonicParsing="false" onAction="#onVerHistorial" prefHeight="34.0" text="Ver historial" />
                </children>
             </HBox>
             <TextArea fx:id="txtHistorial" editable="false" managed="false" prefRowCount="6" visible="false" VBox.vgrow="ALWAYS" />
